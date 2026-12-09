@@ -24,6 +24,7 @@ a{color:#020E1B;text-decoration:none}a:hover{color:#E07B2A}
 .lmn:hover{background-position:0 0 !important;color:#fff !important}
 @keyframes barFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .bar{transform-origin:left center;animation:barFill 13s linear both;will-change:transform}
+#funds:hover .bar{animation-play-state:paused}
 .slide .a{animation:elIn 620ms cubic-bezier(0.16,0.84,0.24,1) both}
 .slide.out .a{animation:elOut 360ms cubic-bezier(0.5,0,0.75,0) both}
 .slide .d1{animation-delay:60ms}.slide .d2{animation-delay:150ms}.slide .d3{animation-delay:240ms}.slide .d4{animation-delay:330ms}.slide .d5{animation-delay:220ms}
@@ -233,7 +234,7 @@ a{color:#020E1B;text-decoration:none}a:hover{color:#E07B2A}
 </template>
 </div>
 <div style="height:4px;background:#F4F4F4">
-<template data-sc="if" value="{{showFunds}}" hint-placeholder-val="{{ false }}"><div class="bar" style="animation-duration:5s;height:4px;background:{{accent}}"></div></template>
+<template data-sc="if" value="{{showFunds}}" hint-placeholder-val="{{ false }}"><div class="bar" style="animation-duration:9s;height:4px;background:{{accent}}"></div></template>
 <template data-sc="if" value="{{showEtf}}" hint-placeholder-val="{{ true }}"><div class="bar" style="height:4px;background:{{accent}}"></div></template>
 </div>
 </div>
@@ -242,23 +243,32 @@ a{color:#020E1B;text-decoration:none}a:hover{color:#E07B2A}
 </div>
 </section>
 
-<section id="etf" style="padding:0 64px">
-<div style="max-width:1100px;box-sizing:border-box;margin:0 auto;background:{{band}};border-radius:15px;padding:56px 48px 52px">
-<div style="display:flex;flex-wrap:wrap;gap:32px 48px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 520px;min-width:0">
-<div style="font-weight:700;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:{{accent}}">New · SMI ETF</div>
-<h2 style="margin:14px 0 18px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:40px;line-height:1.08;color:#fff">The SMI Large Cap Core ETF</h2>
-<p style="margin:0;font-size:17px;line-height:1.7;color:rgba(255,255,255,0.85);max-width:58ch">An actively managed strategy that owns 50 to 800 domestic stocks chosen from roughly 1,000 of the largest US companies, using trend and momentum screens that update monthly.</p>
+<section id="heritage" style="padding:0 64px">
+<div style="max-width:1100px;box-sizing:border-box;margin:0 auto;background:linear-gradient(180deg,#14405E 0%,#0B2A44 100%);border-radius:15px;padding:56px 48px 52px">
+<div style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center">
+<div style="flex:1 1 460px;min-width:0">
+<div style="font-weight:700;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:{{accent}}">Who's behind the funds</div>
+<h2 style="margin:14px 0 18px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:40px;line-height:1.08;color:#fff">Built on decades of Sound Mind Investing research</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:rgba(255,255,255,0.82);max-width:54ch">The SMI Funds put the strategies from the Sound Mind Investing newsletter to work for you, managed by the same team that researches them.</p>
+<div style="margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.16);display:flex;flex-wrap:wrap;gap:24px 32px">
+<div style="flex:1 1 140px;min-width:0"><div style="font-family:Newsreader,Georgia,serif;font-size:36px;line-height:1;color:#fff">1990</div><div style="margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,0.72)">Sound Mind Investing newsletter first published</div></div>
+<div style="flex:1 1 140px;min-width:0"><div style="font-family:Newsreader,Georgia,serif;font-size:36px;line-height:1;color:#fff">2005</div><div style="margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,0.72)">SMI Advisory Services founded</div></div>
+<div style="flex:1 1 140px;min-width:0"><div style="display:flex;align-items:center;gap:14px"><div style="font-family:Newsreader,Georgia,serif;font-size:36px;line-height:1;color:#fff">3</div><a href="About-Team.html" class="lm" style="display:inline-block;border:1.5px solid rgba(255,255,255,0.45);color:#fff;font-weight:700;font-size:12px;padding:7px 12px;border-radius:7px">Meet the Team</a></div><div style="margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,0.72)">Portfolio managers, two of them CFA charterholders</div></div>
 </div>
-<a href="smietf/" class="lmw" style="flex:0 0 auto;display:inline-block;background-color:#FFFFFF;color:#020E1B;border:1.5px solid #FFFFFF;font-weight:700;font-size:15px;padding:14.5px 26px;border-radius:8px">Explore the New SMI ETF</a>
 </div>
-<div style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.16);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-<template data-sc="for" list="{{etfCards}}" as="c" hint-placeholder-count="4">
-<div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:20px 20px">
-<div style="font-family:Newsreader,Georgia,serif;font-size:21px;color:#fff">{{c.title}}</div>
-<div style="font-size:14px;line-height:1.55;color:rgba(255,255,255,0.78);margin-top:6px">{{c.body}}</div>
+<div style="flex:0 1 360px;min-width:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:28px 28px 30px">
+<div style="font-weight:700;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.6)">Our mission</div>
+<div style="margin-top:10px;font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.2;color:#fff">Returns for shareholders, and help for those in need</div>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:rgba(255,255,255,0.8)">Strong long-term returns are only part of the goal. We also encourage shareholders to give generously, and at times SMI matches what they give to a specific cause.</p>
+<div style="margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.14);display:flex;flex-wrap:wrap;gap:16px 24px">
+<div style="flex:1 1 120px;min-width:0"><div style="font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1;color:#fff">$130,875</div><div style="margin-top:6px;font-size:13px;line-height:1.45;color:rgba(255,255,255,0.72)">Given with Cru in 2014, including SMI's match</div></div>
+<div style="flex:1 1 120px;min-width:0"><div style="font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1;color:#fff">100</div><div style="margin-top:6px;font-size:13px;line-height:1.45;color:rgba(255,255,255,0.72)">Children sponsored through Compassion</div></div>
 </div>
-</template>
+<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+<a href="About-Mission.html" class="lmw" style="background-color:#FFFFFF;color:#020E1B;border:1.5px solid #FFFFFF;font-weight:700;font-size:14px;padding:12px 20px;border-radius:8px">Our Mission</a>
+<a href="About-Team.html" class="lm" style="border:1.5px solid rgba(255,255,255,0.45);color:#fff;font-weight:700;font-size:14px;padding:12px 20px;border-radius:8px">About Us</a>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -270,7 +280,7 @@ a{color:#020E1B;text-decoration:none}a:hover{color:#E07B2A}
 <span style="font-weight:700;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:{{accent}}">Strategies</span>
 <span style="height:1.5px;width:140px;background:rgba(2,14,27,0.12)"></span>
 </div>
-<h2 style="margin:0 0 48px;text-align:center;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:36px;color:#020E1B">The strategies behind the funds</h2>
+<h2 style="margin:0 0 48px;text-align:center;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:36px;color:#020E1B">The strategies behind the mutual funds</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
 <div style="background:#fff;border-radius:15px;border:1px solid rgba(2,14,27,0.08);padding:36px 32px;display:flex;flex-direction:column;gap:14px">
 <div style="font-family:Newsreader,Georgia,serif;font-size:40px;color:{{accent}};line-height:1">01</div>
@@ -338,9 +348,9 @@ a{color:#020E1B;text-decoration:none}a:hover{color:#E07B2A}
 <script>
 class Component extends DCLogic {
 constructor(props){ super(props); this.state = { i: 0, p: 0, out: false }; this.start = Date.now(); }
-componentDidMount(){ this.timer = setInterval(() => { if (this.leaving) return; const t = Date.now() - this.start; if (t >= (this.state.i === 0 ? 13000 : 5000)) { this.leave((this.state.i + 1) % 2); } }, 100); }
-componentWillUnmount(){ clearInterval(this.timer); clearTimeout(this.swap); }
-leave(n){ if (this.leaving) return; this.leaving = true; this.setState({ out: true }); this.swap = setTimeout(() => { this.leaving = false; this.start = Date.now(); this.setState({ i: n, p: 0, out: false }); }, 620); }
+componentDidMount(){ this.elapsed = 0; this.hover = false; this.onOver = (e) => { this.hover = !!(e.target && e.target.closest && e.target.closest('#funds')); }; document.addEventListener('mouseover', this.onOver); this.timer = setInterval(() => { if (this.leaving || this.hover) return; this.elapsed += 100; if (this.elapsed >= (this.state.i === 0 ? 13000 : 9000)) { this.leave((this.state.i + 1) % 2); } }, 100); }
+componentWillUnmount(){ clearInterval(this.timer); clearTimeout(this.swap); document.removeEventListener('mouseover', this.onOver); }
+leave(n){ if (this.leaving) return; this.leaving = true; this.setState({ out: true }); this.swap = setTimeout(() => { this.leaving = false; this.elapsed = 0; this.setState({ i: n, p: 0, out: false }); }, 620); }
 withDelay(xs){ const out = this.state.out; return xs.map((x, k) => Object.assign({}, x, { delay: (out ? k * 35 : 260 + k * 80) + 'ms' })); }
 go(n){ if (n === this.state.i && !this.leaving) return; this.leave(n); }
 renderVals() {

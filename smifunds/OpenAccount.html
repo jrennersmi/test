@@ -116,7 +116,88 @@ tr.hi td{font-weight:700;color:#020E1B}
 }
 /*/RESP*/
 </style>
-<script src="assets/site.js"></script>
+<script>
+/* SMI Funds site runtime: renders page templates and runs page logic. */
+(function () {
+  var root, tpl, comp;
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    render();
+  };
+  DCLogic.prototype.renderVals = function () { return {}; };
+  window.DCLogic = DCLogic;
+
+  var HOLE = /\{\{([^}]+)\}\}/g;
+  function single(s) { var m = (s || '').trim().match(/^\{\{([^}]+)\}\}$/); return m ? m[1] : null; }
+  function get(path, sc) {
+    if (path == null) return undefined;
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var parts = path.split('.');
+    var v = Object.prototype.hasOwnProperty.call(sc.locals, parts[0]) ? sc.locals[parts[0]] : sc.vals[parts[0]];
+    for (var i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function sub(str, sc) { return str.replace(HOLE, function (m, p) { var v = get(p, sc); return v == null ? '' : String(v); }); }
+
+  function renderNodes(nodes, sc, out) { for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], sc, out); }
+  function renderNode(n, sc, out) {
+    if (n.nodeType === 3) { out.appendChild(document.createTextNode(sub(n.nodeValue, sc))); return; }
+    if (n.nodeType !== 1) return;
+    if (n.tagName === 'TEMPLATE' && n.hasAttribute('data-sc')) {
+      var kind = n.getAttribute('data-sc'), kids = n.content.childNodes;
+      if (kind === 'if') { if (get(single(n.getAttribute('value')), sc)) renderNodes(kids, sc, out); }
+      else {
+        var list = get(single(n.getAttribute('list')), sc) || [], as = n.getAttribute('as');
+        list.forEach(function (it) {
+          var loc = Object.assign({}, sc.locals); loc[as] = it;
+          renderNodes(kids, { vals: sc.vals, locals: loc }, out);
+        });
+      }
+      return;
+    }
+    var el = document.importNode(n, false);
+    var attrs = Array.prototype.slice.call(el.attributes);
+    attrs.forEach(function (a) {
+      var name = a.name;
+      if (name.indexOf('hint-') === 0) { el.removeAttribute(name); return; }
+      if (/^on[a-z]+$/i.test(name)) {
+        var key = single(a.value);
+        if (key) {
+          el.removeAttribute(name);
+          var fn = get(key, sc);
+          if (typeof fn === 'function') el.addEventListener(name.slice(2).toLowerCase(), function (e) { fn(e); });
+        }
+        return;
+      }
+      if (a.value.indexOf('{{') > -1) el.setAttribute(name, sub(a.value, sc));
+    });
+    renderNodes(n.childNodes, sc, el);
+    out.appendChild(el);
+  }
+
+  function render() {
+    if (!tpl || !comp) return;
+    var open = Array.prototype.map.call(root.querySelectorAll('details'), function (d) { return d.open; });
+    var frag = document.createDocumentFragment();
+    renderNodes(tpl.content.childNodes, { vals: comp.renderVals() || {}, locals: {} }, frag);
+    root.replaceChildren(frag);
+    var ds = root.querySelectorAll('details');
+    if (ds.length === open.length) ds.forEach(function (d, i) { d.open = open[i]; });
+  }
+
+  window.DCBoot = function (Cls) {
+    root = document.getElementById('dc-root');
+    tpl = document.getElementById('dc-tpl');
+    comp = Cls ? new Cls({}) : null;
+    if (comp && tpl) render();
+    if (comp && typeof comp.componentDidMount === 'function') comp.componentDidMount();
+  };
+})();
+</script>
 </head>
 <body>
 <template id="dc-tpl">
@@ -148,7 +229,7 @@ tr.hi td{font-weight:700;color:#020E1B}
 <div style="display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;justify-content:space-between"><div style="flex:1 1 480px;min-width:0"><div style="font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#fff">Invest direct</div><h1 style="margin:16px 0 0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:48px;line-height:1.06;color:#fff">Open an account</h1><p style="margin:20px 0 0;font-size:18px;line-height:1.65;color:rgba(255,255,255,0.82);max-width:52ch">Answer a few quick questions and we’ll show you exactly which forms you need. No transaction fees when you invest directly with the SMI Funds.</p></div><div style="flex:0 1 380px;box-sizing:border-box;min-width:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:15px;padding:24px 26px"><div style="font-weight:700;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E07B2A">Need a hand?</div><a href="tel:8777643863" class="fl" style="display:block;margin-top:12px;font-family:Newsreader,Georgia,serif;font-size:32px;line-height:1.1;color:#fff">877-SMI-FUND</a><div style="margin-top:6px;font-size:14px;color:rgba(255,255,255,0.7)">Shareholder services · 8am to 6pm ET, weekdays</div><div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);display:flex;flex-direction:column;gap:8px"><a href="#start" class="lmw" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;background-color:#FFFFFF;color:#020E1B;border:1.5px solid #FFFFFF;border-radius:8px;font-weight:700;font-size:15px">Open an Account<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a href="https://uportal.ultimusfundsolutions.com/app/soundmind/" class="sbtn" style="display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;font-size:14px;color:rgba(255,255,255,0.85)"><span style="flex:1;min-width:0">Already a shareholder? Log in</span><svg class="sbc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E07B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="smietf/#buy" class="sbtn" style="display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;font-size:14px;color:rgba(255,255,255,0.85)"><span style="flex:1;min-width:0">Buying the SMI ETF? It’s bought through a broker</span><svg class="sbc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E07B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div></div>
 </div>
 </section>
-<section id="start" style="scroll-margin-top:16px;"padding:64px 64px 48px"><div style="max-width:1100px;margin:0 auto;padding:0 48px;box-sizing:border-box">
+<section id="start" style="scroll-margin-top:16px;padding:64px 64px 48px"><div style="max-width:1100px;margin:0 auto;padding:0 48px;box-sizing:border-box">
 <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
 <aside style="order:2;flex:0 1 300px;min-width:0;position:sticky;top:24px">
 <div style="margin-bottom:28px;background:#fff;border:1px solid rgba(2,14,27,0.10);border-radius:12px;padding:16px 18px"><div style="font-weight:700;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6b7480">You are</div><div style="margin-top:4px;font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.2;color:#020E1B">{{modeTitle}}</div><button type="button" onClick="{{switchMode}}" class="opt" style="all:unset;box-sizing:border-box;cursor:pointer;margin-top:12px;width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid rgba(2,14,27,0.14);border-radius:8px;background:#FAF7F2"><span style="flex:1;min-width:0"><span style="display:block;font-weight:700;font-size:14px;color:#020E1B">{{switchLabel}}</span></span><svg class="sbc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E07B2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div style="font-weight:700;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#E07B2A;margin-bottom:14px">Your answers</div>
